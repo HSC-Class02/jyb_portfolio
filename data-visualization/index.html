@@ -3,99 +3,173 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="질병관리청 자료를 바탕으로 정리한 구강건강 통계 대시보드">
-<title>구강건강 통계 대시보드 | YB Portfolio</title>
+<meta name="description" content="질병관리청 공식 통계로 살펴보는 우리나라 구강건강 실태">
+<title>질병관리청 구강건강 실태 대시보드 | YB Portfolio</title>
 <style>
 :root{--blue:#287da5;--navy:#18394d;--sky:#e9f6fc;--bg:#f5f9fb;--line:#e1ebf0;--muted:#667b89;--white:#fff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--navy);font-family:Arial,"Malgun Gothic",sans-serif;line-height:1.65}
-header{background:linear-gradient(120deg,#c8ecfa,#effaff);padding:34px max(20px,calc((100% - 1120px)/2)}header a{color:#245e7a;text-decoration:none;font-size:14px}.eyebrow{margin:16px 0 2px;color:var(--blue);font-size:12px;font-weight:700;letter-spacing:.12em}h1{font-size:clamp(28px,5vw,42px);line-height:1.2;margin:4px 0 10px}header p{max-width:780px;margin:0;color:#4e6d7e}
-main{max-width:1120px;margin:24px auto;padding:0 18px 52px}.section-title{margin:28px 0 12px;font-size:21px}.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card,.panel{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 5px 18px #204b6209}.label{font-size:13px;color:var(--muted)}.value{font-size:clamp(27px,4vw,35px);font-weight:800;color:var(--blue);margin:5px 0}.small{font-size:12px;color:var(--muted)}.columns{display:grid;grid-template-columns:1.35fr 1fr;gap:14px}h2{font-size:19px;margin:0 0 5px}.desc{font-size:13px;color:var(--muted);margin:0 0 15px}.chart{display:block;width:100%;height:auto}.legend{font-size:12px;color:var(--muted);margin-top:8px}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;background:#64a9d4}.metric-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.metric{border:1px solid var(--line);border-radius:12px;padding:15px;background:#fbfdfe}.metric h3{margin:0 0 5px;font-size:16px}.metric p{margin:0;color:var(--muted);font-size:13px}.callout{margin-top:14px;background:var(--sky);border:1px solid #d6edf7;border-radius:15px;padding:18px}.callout strong{color:#176e9b}ul{padding-left:21px;margin:8px 0 0}li{margin:5px 0}.source{font-size:12px;color:var(--muted);margin-top:20px;line-height:1.9}a{color:#176e9b}footer{border-top:1px solid var(--line);margin-top:24px;padding-top:15px}
-@media(max-width:760px){.kpis,.columns,.metric-list{grid-template-columns:1fr}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--navy);font-family:Arial,"Malgun Gothic",sans-serif;line-height:1.65}
+header{background:linear-gradient(120deg,#c8ecfa,#effaff);padding:34px max(20px,calc((100% - 1120px)/2))}
+header a{color:#245e7a;text-decoration:none;font-size:14px}
+.eyebrow{margin:16px 0 2px;color:var(--blue);font-size:12px;font-weight:700;letter-spacing:.12em}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.2;margin:4px 0 10px}
+header p{max-width:800px;margin:0;color:#4e6d7e}
+main{max-width:1120px;margin:24px auto;padding:0 18px 52px}
+.section-title{margin:28px 0 12px;font-size:21px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.card,.panel{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 5px 18px #204b6209}
+.label{font-size:13px;color:var(--muted)}
+.value{font-size:clamp(26px,4vw,34px);font-weight:800;color:var(--blue);margin:5px 0}
+.small{font-size:12px;color:var(--muted)}
+.columns{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}
+h2{font-size:19px;margin:0 0 5px}
+.desc{font-size:13px;color:var(--muted);margin:0 0 15px}
+.chart{display:block;width:100%;height:auto}
+.legend{font-size:12px;color:var(--muted);margin-top:8px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;background:#64a9d4}
+.metric-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.metric{border:1px solid var(--line);border-radius:12px;padding:15px;background:#fbfdfe}
+.metric h3{margin:0 0 5px;font-size:16px}
+.metric p{margin:0;color:var(--muted);font-size:13px}
+.callout{margin-top:14px;background:var(--sky);border:1px solid #d6edf7;border-radius:15px;padding:18px}
+.callout strong{color:#176e9b}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:10px 9px;border-bottom:1px solid var(--line);text-align:left}
+th{color:#496475;background:#f7fbfd}
+.source{font-size:12px;color:var(--muted);margin-top:20px;line-height:1.9}
+a{color:#176e9b}
+footer{border-top:1px solid var(--line);margin-top:24px;padding-top:15px}
+@media(max-width:850px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.columns{grid-template-columns:1fr}.metric-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.kpis,.metric-list{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header>
 <a href="../">← 포트폴리오 메인으로</a>
-<div class="eyebrow">PUBLIC HEALTH DATA · ORAL HEALTH</div>
-<h1>구강건강 통계 대시보드</h1>
-<p>질병관리청의 아동 구강건강 실태조사와 성인 구강건강 지표를 바탕으로 충치 경험, 현재 충치, 칫솔질 실천, 씹기 불편 경험을 정리했습니다.</p>
+<div class="eyebrow">KDCA PUBLIC HEALTH DATA · ORAL HEALTH</div>
+<h1>우리나라 구강건강 실태</h1>
+<p>질병관리청의 아동구강건강실태조사, 국민건강영양조사 기반 구강건강 정보, 지역사회건강조사 지표를 이용해 연령별 구강건강 수준과 관리행태를 살펴봅니다.</p>
 </header>
 <main>
-<h2 class="section-title">핵심 통계 한눈에 보기</h2>
-<section class="kpis" aria-label="핵심 통계">
-<article class="card"><div class="label">5세 유치우식 경험률 · 2024년</div><div class="value">58.3%</div><div class="small">유치우식을 경험한 아동의 비율</div></article>
-<article class="card"><div class="label">12세 영구치우식 경험률 · 2024년</div><div class="value">60.3%</div><div class="small">영구치우식을 경험한 아동의 비율</div></article>
-<article class="card"><div class="label">성인 저작불편호소율 · 2023년</div><div class="value">12.4%</div><div class="small">만 19세 이상에서 씹기 불편을 호소한 비율</div></article>
+<h2 class="section-title">핵심 지표 한눈에 보기</h2>
+<section class="kpis" aria-label="핵심 구강건강 지표">
+<article class="card"><div class="label">5세 유치우식 경험률 · 2024</div><div class="value">58.3%</div><div class="small">유치우식을 경험한 아동 비율</div></article>
+<article class="card"><div class="label">12세 영구치우식 경험률 · 2024</div><div class="value">60.3%</div><div class="small">영구치우식을 경험한 아동 비율</div></article>
+<article class="card"><div class="label">성인 치주치료 필요율 · 2016~2018</div><div class="value">23.2%</div><div class="small">치석 제거와 잇몸 속 치료가 필요한 성인 비율</div></article>
+<article class="card"><div class="label">점심 식사 후 칫솔질 · 2025</div><div class="value">71.6%</div><div class="small">전국 대표값(시·군·구 중앙값)</div></article>
 </section>
 
-<h2 class="section-title">아동 구강건강 지표 · 2024년</h2>
+<h2 class="section-title">1. 아동 구강건강 실태 · 2024년</h2>
 <section class="panel">
-<p class="desc">아동 구강건강 실태조사 결과 · 지표의 의미를 구분해 해석해야 합니다.</p>
+<p class="desc">2024년 아동구강건강실태조사 · 5세 7,746명, 12세 12,309명 조사</p>
 <div class="metric-list">
-<div class="metric"><h3>5세 유치우식 경험률</h3><div class="value">58.3%</div><p>유치우식을 경험한 아동의 비율</p></div>
-<div class="metric"><h3>5세 유치우식 유병률</h3><div class="value">25.3%</div><p>조사 시점에 유치우식이 있는 아동의 비율</p></div>
-<div class="metric"><h3>12세 영구치우식 경험률</h3><div class="value">60.3%</div><p>영구치우식을 경험한 아동의 비율</p></div>
-<div class="metric"><h3>12세 영구치우식 유병률</h3><div class="value">7.3%</div><p>조사 시점에 영구치우식이 있는 아동의 비율</p></div>
-<div class="metric"><h3>잠자기 전 칫솔질</h3><div class="value">72.7%</div><p>12세 아동의 잠자기 전 칫솔질 실천율</p></div>
-<div class="metric"><h3>점심 식사 후 칫솔질</h3><div class="value">22.6%</div><p>12세 아동의 점심 식사 후 칫솔질 실천율</p></div>
+<div class="metric"><h3>5세 유치우식 경험률</h3><div class="value">58.3%</div><p>유치우식을 경험한 아동 비율</p></div>
+<div class="metric"><h3>5세 우식 경험 치아 수</h3><div class="value">2.7개</div><p>아동 1인당 우식으로 치료받았거나 치료가 필요한 유치 수</p></div>
+<div class="metric"><h3>12세 영구치우식 경험률</h3><div class="value">60.3%</div><p>현재 충치 또는 충치 치료 경험이 있는 아동 비율</p></div>
+<div class="metric"><h3>12세 영구치우식 유병률</h3><div class="value">7.3%</div><p>현재 영구치 충치 치료가 필요한 아동 비율</p></div>
+<div class="metric"><h3>12세 우식 관련 치아 수</h3><div class="value">1.9개</div><p>아동 1인당 충치로 치료받았거나 치료가 필요한 영구치 수</p></div>
+<div class="metric"><h3>조사 규모</h3><div class="value">20,055명</div><p>5세 및 12세 아동 구강검진·설문조사</p></div>
 </div>
+<div class="callout"><strong>해석 포인트</strong><br>우식 경험률은 과거 충치 치료 경험까지 포함하는 지표이고, 우식 유병률은 조사 시점에 치료가 필요한 충치가 있는 비율입니다. 서로 다른 지표이므로 구분해서 해석해야 합니다.</div>
 </section>
 
-<h2 class="section-title">성인 구강건강 지표 · 저작불편호소율</h2>
+<h2 class="section-title">2. 성인 잇몸건강 실태</h2>
 <section class="columns">
 <article class="panel">
-<h2>연도별 저작불편호소율</h2>
-<p class="desc">만 19세 이상 · 단위: %</p>
-<svg id="trend" class="chart" viewBox="0 0 760 340" role="img" aria-label="2014년부터 2023년까지 성인 저작불편호소율 추이"></svg>
-<div class="legend"><span><i class="dot"></i>저작불편호소율</span></div>
-<p class="small">2014~2023년 연도별 값. 지표의 산출 기준과 연령표준화 여부는 원문 통계 설명을 함께 확인하세요.</p>
+<h2>치주치료 필요율</h2>
+<div class="value">23.2%</div>
+<p>질병관리청 국가건강정보포털에 제시된 2016~2018년 기준, 만 19세 이상 성인 중 치석 제거와 함께 잇몸 속 치료가 필요한 사람의 비율입니다.</p>
+<p class="small">자료 기준연도가 2016~2018년이므로 최신 연도 통계로 해석하지 않도록 주의해야 합니다.</p>
 </article>
 <article class="panel">
-<h2>통계 해석</h2>
-<p>성인 저작불편호소율은 2014년 18.0%에서 2023년 12.4%로 5.6%p 낮아졌습니다.</p>
-<p>다만 2023년 70세 이상에서는 32.7%로 나타나 고령층의 구강기능 관리가 중요한 과제임을 보여줍니다.</p>
-<div class="callout"><strong>핵심 시사점</strong><br>정기적인 구강검진, 치주질환 예방·관리, 올바른 칫솔질 교육과 함께 고령층의 저작기능을 고려한 구강보건교육이 필요합니다.</div>
+<h2>성인 구강건강에서 확인할 지표</h2>
+<ul>
+<li>치주질환 유병률</li>
+<li>구강기능제한율</li>
+<li>저작불편호소율</li>
+<li>영구치우식 유병률</li>
+</ul>
+<p class="small">질병관리청 만성질환건강통계의 구강건강 지표 분류</p>
 </article>
 </section>
 
-<h2 class="section-title">주요 분석 및 활용 방향</h2>
+<h2 class="section-title">3. 구강건강 관리행태 · 점심 식사 후 칫솔질</h2>
+<section class="columns">
+<article class="panel">
+<h2>전국 대표값 연도별 추이</h2>
+<p class="desc">2016~2025년 · 단위: % · 전국 대표값은 시·군·구 중앙값</p>
+<svg id="brushTrend" class="chart" viewBox="0 0 760 330" role="img" aria-label="2016년부터 2025년까지 점심 식사 후 칫솔질 실천율 추이"></svg>
+<div class="legend"><span><i class="dot"></i>점심 식사 후 칫솔질 실천율</span></div>
+</article>
+<article class="panel">
+<h2>2025년 지역별 비교</h2>
+<p class="desc">어제 점심 식사 후 칫솔질 실천율 · 단위: %</p>
+<table>
+<thead><tr><th>지역</th><th>실천율</th></tr></thead>
+<tbody>
+<tr><td>서울</td><td>73.4%</td></tr>
+<tr><td>인천</td><td>72.3%</td></tr>
+<tr><td>경기</td><td>71.7%</td></tr>
+<tr><td>강원</td><td>69.9%</td></tr>
+</tbody>
+</table>
+<div class="callout"><strong>읽어보기</strong><br>2025년 강원 지역의 점심 식사 후 칫솔질 실천율은 69.9%로, 표에 제시한 서울·인천·경기보다 낮게 나타났습니다.</div>
+</article>
+</section>
+
+<h2 class="section-title">4. 고령층 구강기능 · 씹기 불편</h2>
+<section class="panel">
+<h2>2025년 80세 이상 저작불편호소율</h2>
+<p class="desc">시·도별 조율 · 단위: %</p>
+<table>
+<thead><tr><th>지역</th><th>저작불편호소율</th></tr></thead>
+<tbody>
+<tr><td>서울</td><td>36.4%</td></tr>
+<tr><td>인천</td><td>42.2%</td></tr>
+<tr><td>경기</td><td>37.4%</td></tr>
+<tr><td>강원</td><td>45.6%</td></tr>
+</tbody>
+</table>
+<p class="small">80세 이상 연령집단의 시·도별 결과입니다. 전체 고령층 또는 전국 평균값으로 해석하면 안 됩니다.</p>
+</section>
+
+<h2 class="section-title">5. 종합 분석 및 구강보건 시사점</h2>
 <section class="panel">
 <ul>
-<li>아동은 유치와 영구치의 충치 경험률 및 현재 유병률을 구분해 구강건강 상태를 살펴볼 수 있습니다.</li>
-<li>12세 아동의 점심 식사 후 칫솔질 실천율은 22.6%로, 학교생활 중 구강위생 실천을 돕는 교육이 필요합니다.</li>
-<li>성인 저작불편호소율은 장기적으로 감소했지만, 70세 이상에서 상대적으로 높게 나타나 생애주기별 구강보건 관리가 중요합니다.</li>
-<li>치과위생사는 대상자의 연령과 구강건강 상태에 맞춰 예방 중심의 구강보건교육과 정기검진을 안내할 수 있습니다.</li>
+<li><strong>아동:</strong> 12세 아동의 영구치우식 경험률이 60.3%로 나타나 성장기 충치 예방과 조기 관리가 중요합니다.</li>
+<li><strong>성인:</strong> 2016~2018년 기준 성인 23.2%에서 치주치료 필요가 확인되어 잇몸질환의 조기 발견과 관리가 필요합니다.</li>
+<li><strong>구강관리 행태:</strong> 2025년 점심 식사 후 칫솔질 실천율은 전국 대표값 71.6%이며, 지역별 차이를 고려한 구강보건교육이 필요합니다.</li>
+<li><strong>고령층:</strong> 80세 이상 저작불편호소율은 지역별 차이가 나타나며, 씹기 기능과 영양 섭취를 함께 고려한 구강관리가 중요합니다.</li>
+<li><strong>치과위생사의 역할:</strong> 연령별 구강건강 위험요인을 파악하고 올바른 칫솔질, 치간관리, 정기검진, 치주관리 및 구강기능 유지 교육을 제공할 수 있습니다.</li>
 </ul>
 </section>
 
-<h2 class="section-title">지표 해석 시 유의사항</h2>
+<h2 class="section-title">자료 출처 및 해석 유의사항</h2>
 <section class="panel">
 <ul>
-<li>우식 경험률은 과거에 충치를 경험한 사람의 비율이며, 우식 유병률은 조사 시점에 충치가 있는 사람의 비율입니다. 두 지표는 같은 의미가 아닙니다.</li>
-<li>아동 지표와 성인 지표는 조사 대상과 조사 방법이 다르므로 단순 비교하지 않아야 합니다.</li>
-<li>연도별 통계는 조사 기준과 산출 방식의 차이를 확인한 뒤 비교해야 합니다.</li>
-<li>수치는 아래 공식 자료에서 확인 가능한 공개 통계를 기준으로 정리했습니다.</li>
+<li>아동 지표는 2024년 아동구강건강실태조사 결과입니다.</li>
+<li>성인 치주치료 필요율은 2016~2018년 자료로, 조사 기준연도가 오래된 지표입니다.</li>
+<li>점심 식사 후 칫솔질과 고령층 저작불편 지표는 2025년 지역사회건강조사 자료입니다. 지역별 값은 조율이며 전국 대표값은 시·군·구 중앙값으로 제시되어 있습니다.</li>
+<li>조사대상, 기준연도, 산출방식이 다른 지표를 직접적인 증감 비교에 사용하지 않아야 합니다.</li>
 </ul>
-</section>
-
 <footer class="source">
-<strong>자료 출처</strong><br>
-질병관리청, 2024년 아동구강건강실태조사 결과<br>
-질병관리청, 만성질환건강통계 · 구강건강 지표 상세<br>
-질병관리청, 성인 저작불편호소율 관련 통계 자료<br>
-<a href="https://www.kdca.go.kr/" target="_blank" rel="noopener">질병관리청 홈페이지</a> ·
-<a href="https://chs.kdca.go.kr/cdhs/" target="_blank" rel="noopener">만성질환건강통계</a>
+<strong>공식 자료</strong><br>
+<a href="https://www.kdca.go.kr/bbs/kdca/41/215313/artclView.do" target="_blank" rel="noopener">질병관리청 · 2024년 우리나라 아동의 구강건강 현황</a><br>
+<a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6884" target="_blank" rel="noopener">질병관리청 국가건강정보포털 · 구강병 예방 및 관리방법</a><br>
+<a href="https://www.kdca.go.kr/bbs/capital/153/307587/download.do" target="_blank" rel="noopener">질병관리청 · 2025년 지역사회건강조사 구강건강 통계표</a><br>
+<a href="https://chs.kdca.go.kr/cdhs/biz/pblcVis/searchBoxPop.do" target="_blank" rel="noopener">질병관리청 만성질환건강통계 · 구강건강 지표</a>
 </footer>
+</section>
 </main>
 <script>
-const labels=["2014","2015","2016","2017","2018","2019","2020","2021","2022","2023"];
-const values=[18.0,18.4,17.8,15.7,16.5,14.7,15.7,14.1,14.2,12.4];
-const svg=document.getElementById("trend"),W=760,H=340,L=55,R=22,T=24,B=58,pw=W-L-R,ph=H-T-B,min=8,max=22;
+const years=["2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"];
+const rates=[54.6,57.5,56.7,58.0,71.7,69.8,68.3,68.1,71.1,71.6];
+const svg=document.getElementById("brushTrend"),W=760,H=330,L=55,R=20,T=22,B=52,pw=W-L-R,ph=H-T-B,min=45,max=80;
 let out="";
-for(let v=8;v<=22;v+=2){const y=T+ph-(v-min)/(max-min)*ph;out+=`<line x1="${L}" y1="${y}" x2="${W-R}" y2="${y}" stroke="#e4edf2"/><text x="${L-10}" y="${y+4}" text-anchor="end" fill="#718493" font-size="12">${v}%</text>`;}
-const pts=values.map((v,i)=>({x:L+i*pw/(values.length-1),y:T+ph-(v-min)/(max-min)*ph}));
+for(let v=45;v<=80;v+=5){const y=T+ph-(v-min)/(max-min)*ph;out+=`<line x1="${L}" y1="${y}" x2="${W-R}" y2="${y}" stroke="#e4edf2"/><text x="${L-9}" y="${y+4}" text-anchor="end" fill="#718493" font-size="12">${v}%</text>`;}
+const pts=rates.map((v,i)=>({x:L+i*pw/(rates.length-1),y:T+ph-(v-min)/(max-min)*ph}));
 out+=`<polyline points="${pts.map(p=>p.x+","+p.y).join(" ")}" fill="none" stroke="#64a9d4" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`;
-pts.forEach((p,i)=>{out+=`<circle cx="${p.x}" cy="${p.y}" r="5" fill="#287da5"/><text x="${p.x}" y="${p.y-12}" text-anchor="middle" fill="#34495a" font-size="12" font-weight="700">${values[i].toFixed(1)}</text><text x="${p.x}" y="${H-20}" text-anchor="middle" fill="#718493" font-size="11">${labels[i]}</text>`;});
+pts.forEach((p,i)=>{out+=`<circle cx="${p.x}" cy="${p.y}" r="5" fill="#287da5"/><text x="${p.x}" y="${p.y-12}" text-anchor="middle" fill="#34495a" font-size="12" font-weight="700">${rates[i].toFixed(1)}</text><text x="${p.x}" y="${H-17}" text-anchor="middle" fill="#718493" font-size="11">${years[i]}</text>`;});
 svg.innerHTML=out;
 </script>
 </body>
