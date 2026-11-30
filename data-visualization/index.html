@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>구강건강 통계 대시보드 | YB Portfolio</title>
+<style>
+:root{--blue:#287da5;--sky:#dff3fc;--ink:#203344;--muted:#65798a;--line:#e3edf2;--bg:#f4f9fc;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,"Malgun Gothic",sans-serif;line-height:1.6}
+header{background:linear-gradient(125deg,#b9e7fa,#e9f8ff);padding:38px max(22px,calc((100% - 1120px)/2))}
+header a{color:#205f80;text-decoration:none;font-size:14px}h1{margin:14px 0 6px;font-size:clamp(28px,5vw,42px)}header p{margin:0;color:#496879}
+main{max-width:1120px;margin:26px auto;padding:0 20px 50px}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:20px 0}
+select{border:1px solid #cbdce6;border-radius:10px;padding:10px 14px;background:#fff;color:var(--ink);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.card,.panel{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 5px 18px #204b6209}
+.kicker{color:var(--muted);font-size:13px}.value{font-size:32px;font-weight:750;color:var(--blue);margin:6px 0}.note{font-size:12px;color:var(--muted)}
+.layout{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;margin-top:14px}
+h2{font-size:19px;margin:0 0 6px}.sub{font-size:13px;color:var(--muted);margin:0 0 16px}
+.chart{width:100%;height:auto;display:block;overflow:visible}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:10px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.insights{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.insight{padding:16px;border-radius:13px;background:#f4faff;border:1px solid #e1eff6;font-size:14px}
+.source{font-size:12px;color:var(--muted);margin-top:20px;line-height:1.8}
+a{color:#176e9b}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.layout{grid-template-columns:1fr}.insights{grid-template-columns:1fr}}
+@media(max-width:420px){.grid{grid-template-columns:1fr 1fr}.card{padding:14px}.value{font-size:26px}}
+</style>
+</head>
+<body>
+<header>
+<a href="../">← Portfolio</a>
+<h1>구강건강 통계 대시보드</h1>
+<p>질병관리청 2024년 아동구강건강실태조사 주요 결과를 시각화했습니다.</p>
+</header>
+<main>
+<div class="toolbar">
+<label for="metric">추이 그래프 선택</label>
+<select id="metric">
+<option value="experience">치아우식 경험자율 (%)</option>
+<option value="prevalence">치아우식 유병자율 (%)</option>
+<option value="brushing">칫솔질 실천율 (%)</option>
+<option value="dental">최근 1년간 치과진료 수진율 (%)</option>
+</select>
+<span class="note">조사연도: 2010~2024년 (일부 조사연도 표기 구간 포함)</span>
+</div>
+<section class="grid" aria-label="2024년 핵심 지표">
+<div class="card"><div class="kicker">5세 유치 우식 경험자율</div><div class="value">58.3%</div><div class="note">현재 충치 또는 치료 경험</div></div>
+<div class="card"><div class="kicker">12세 영구치 우식 경험자율</div><div class="value">60.3%</div><div class="note">현재 충치 또는 치료·발거 경험</div></div>
+<div class="card"><div class="kicker">12세 잠들기 전 칫솔질</div><div class="value">72.7%</div><div class="note">칫솔질 실천율</div></div>
+<div class="card"><div class="kicker">12세 최근 1년 치과진료 수진율</div><div class="value">72.1%</div><div class="note">최근 1년 내 치과진료 경험</div></div>
+</section>
+<div class="layout">
+<section class="panel">
+<h2 id="chartTitle">치아우식 경험자율 추이</h2><p class="sub" id="chartDesc">유치(5세)와 영구치(12세)의 조사연도별 변화</p>
+<svg id="trend" class="chart" viewBox="0 0 660 330" role="img" aria-label="구강건강 지표 연도별 추이 그래프"></svg>
+<div class="legend" id="legend"></div>
+</section>
+<section class="panel">
+<h2>2024년 구강관리 행태</h2><p class="sub">12세 아동 기준</p>
+<svg id="habits" class="chart" viewBox="0 0 500 280" role="img" aria-label="칫솔질 및 간식 섭취 지표"></svg>
+<p class="note">우식성 간식·음료는 하루 2회 이상 섭취 비율</p>
+</section>
+</div>
+<div class="insights">
+<div class="insight"><b>충치 경험</b><br>12세 영구치 우식 경험자율은 2021~2022년 58.4%에서 2024년 60.3%로 1.9%p 증가했습니다.</div>
+<div class="insight"><b>칫솔질</b><br>점심식사 후 칫솔질은 22.6%로, 잠들기 전 칫솔질 72.7%보다 낮았습니다.</div>
+<div class="insight"><b>치과 이용</b><br>최근 1년간 치과진료 수진율은 72.1%, 미충족 치과치료 필요율은 14.7%였습니다.</div>
+</div>
+<section class="panel" style="margin-top:14px">
+<h2>지표 해석 시 참고</h2>
+<ul>
+<li><b>우식 경험자율</b>은 현재 충치뿐 아니라 과거 치료 또는 발거 경험을 포함합니다.</li>
+<li><b>우식 유병자율</b>은 현재 충치가 있는 비율로, 경험자율과 의미가 다릅니다.</li>
+<li>이 대시보드는 5세·12세 아동 조사 결과를 시각화한 것으로 성인 전체의 구강건강 수준을 나타내지 않습니다.</li>
+<li>지역별 수치는 이 화면에 포함하지 않았으며, 원본 통계 페이지에서 지역·연도 조건을 확인해야 합니다.</li>
+</ul>
+</section>
+<div class="source">
+자료: 질병관리청, 「2024년 아동구강건강실태조사 결과」(2025.7.1 발표).<br>
+<a href="https://www.kdca.go.kr/bbs/kdca/42/240408/download.do" target="_blank" rel="noopener">질병관리청 원문 보고자료</a> ·
+<a href="https://chs.kdca.go.kr/cdhs/biz/pblcVis/details.do?ctgrSn=59" target="_blank" rel="noopener">만성질환건강통계 구강건강 지표</a><br>
+단위는 %, 별도 표시가 없는 값은 비율입니다. 출처의 조사대상·정의를 유지해 표기했습니다.
+</div>
+</main>
+<script>
+const years=["2010","2012","2015","2018","2021~22","2024"];
+const data={
+ experience:{title:"치아우식 경험자율 추이",desc:"유치(5세)와 영구치(12세)의 현재 충치 또는 치료 경험 비율",a:[61.5,62.2,64.4,68.5,66.4,58.3],b:[60.5,57.3,54.6,56.4,58.4,60.3],la:"유치(5세)",lb:"영구치(12세)",max:80},
+ prevalence:{title:"치아우식 유병자율 추이",desc:"현재 충치를 보유한 아동의 비율",a:[37.6,34.5,31.9,33.9,30.2,25.3],b:[19.8,12.2,7.8,6.9,6.9,7.3],la:"유치(5세)",lb:"영구치(12세)",max:45},
+ brushing:{title:"칫솔질 실천율 추이",desc:"12세 아동의 잠들기 전 및 점심식사 후 칫솔질 실천율",a:[67.1,55.6,55.2,60.3,67.8,72.7],b:[21.7,25.2,29.1,33.3,15.2,22.6],la:"잠들기 전",lb:"점심식사 후",max:80},
+ dental:{title:"최근 1년간 치과진료 수진율 추이",desc:"12세 아동이 최근 1년간 치과진료를 받은 비율",a:[54.3,69.0,69.4,71.0,61.0,72.1],b:null,la:"치과진료 수진율",max:85}
+};
+function draw(){
+ const d=data[document.getElementById("metric").value],svg=document.getElementById("trend");
+ document.getElementById("chartTitle").textContent=d.title;document.getElementById("chartDesc").textContent=d.desc;
+ const W=660,H=330,L=54,R=20,T=20,B=48,pw=W-L-R,ph=H-T-B;
+ let s="";
+ for(let v=0;v<=d.max;v+=d.max/4){let y=T+ph-(v/d.max)*ph;s+=`<line x1="${L}" y1="${y}" x2="${W-R}" y2="${y}" stroke="#e7eef3"/><text x="${L-10}" y="${y+4}" text-anchor="end" fill="#718493" font-size="12">${Math.round(v)}%</text>`}
+ years.forEach((yr,i)=>{let x=L+i*pw/(years.length-1);s+=`<text x="${x}" y="${H-15}" text-anchor="middle" fill="#718493" font-size="12">${yr}</text>`});
+ const colors=["#2784b5","#e39a48"];
+ [d.a,d.b].filter(Boolean).forEach((arr,j)=>{let pts=arr.map((v,i)=>[L+i*pw/(years.length-1),T+ph-(v/d.max)*ph]);s+=`<polyline points="${pts.map(p=>p.join(",")).join(" ")}" fill="none" stroke="${colors[j]}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;pts.forEach((p,i)=>{s+=`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="${colors[j]}"/><text x="${p[0]}" y="${p[1]-11}" text-anchor="middle" font-size="11" fill="#405566">${arr[i]}</text>`})});
+ svg.innerHTML=s;
+ document.getElementById("legend").innerHTML=[d.la,d.lb].filter(Boolean).map((x,i)=>`<span><i class="dot" style="background:${colors[i]}"></i>${x}</span>`).join("");
+}
+const habits=[["잠들기 전 칫솔질",72.7],["점심 후 칫솔질",22.6],["우식성 간식 ≥2회/일",58.1],["산성 음료 ≥2회/일",29.4]];
+document.getElementById("habits").innerHTML=habits.map((x,i)=>{let y=28+i*62;return `<text x="0" y="${y+13}" fill="#455b6b" font-size="14">${x[0]}</text><rect x="0" y="${y+22}" width="440" height="15" rx="7" fill="#edf2f5"/><rect x="0" y="${y+22}" width="${440*x[1]/100}" height="15" rx="7" fill="${i<2?"#2784b5":"#e39a48"}"/><text x="450" y="${y+35}" fill="#203344" font-size="14" font-weight="700">${x[1]}%</text>`}).join("");
+document.getElementById("metric").addEventListener("change",draw);draw();
+</script>
+</body></html>
