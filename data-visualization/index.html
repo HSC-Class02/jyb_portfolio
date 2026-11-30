@@ -54,51 +54,26 @@ a{color:#176e9b}
 <p class="small">※ 원본 그래프에는 30세 이상 비교선도 있으나, 캡처 화면에 개별 수치가 표시되어 있지 않아 이 대시보드에서는 수치화하지 않았습니다.</p>
 </section>
 
-<div class="columns">
-<section class="panel">
+<section class="panel" style="margin-top:14px">
 <h2>성별·연령별 현황</h2>
-<p class="desc">원본 지표 화면의 성별·연령별 분포 그래프</p>
-<svg viewBox="0 0 560 310" class="chart" role="img" aria-label="성별 연령별 현황의 시각적 비교">
-<line x1="280" y1="28" x2="280" y2="260" stroke="#d9e3e9"/>
-<g fill="#718493" font-size="12" text-anchor="middle"><text x="95" y="290">남성</text><text x="465" y="290">여성</text></g>
-<g fill="#718493" font-size="12" text-anchor="middle">
-<text x="280" y="48">70세 이상</text><text x="280" y="84">60~69세</text><text x="280" y="120">50~59세</text><text x="280" y="156">40~49세</text><text x="280" y="192">30~39세</text><text x="280" y="228">19~29세</text>
-</g>
-<g fill="#78b5e5">
-<rect x="180" y="30" width="88" height="26"/><rect x="200" y="66" width="68" height="26"/><rect x="184" y="102" width="84" height="26"/><rect x="172" y="138" width="96" height="26"/><rect x="145" y="174" width="123" height="26"/><rect x="132" y="210" width="136" height="26"/>
-</g>
-<g fill="#c6a3d8">
-<rect x="292" y="30" width="118" height="26"/><rect x="292" y="66" width="100" height="26"/><rect x="292" y="102" width="123" height="26"/><rect x="292" y="138" width="108" height="26"/><rect x="292" y="174" width="142" height="26"/><rect x="292" y="210" width="120" height="26"/>
-</g>
-</svg>
-<p class="small">막대 길이는 원본 화면의 상대적 모양을 옮긴 참고용 표현이며, 정확한 수치 데이터가 아닙니다.</p>
+<p class="desc">질병관리청 원본 화면은 남성과 여성의 연령대별 분포를 막대그래프로 제시합니다.</p>
+<p>연령 구분: 19~29세, 30~39세, 40~49세, 50~59세, 60~69세, 70세 이상</p>
+<p class="small">제공된 캡처에는 각 막대의 정확한 수치가 표시되어 있지 않아, 수치를 임의로 추정하거나 막대 길이로 재현하지 않았습니다.</p>
 </section>
-
-<section class="panel">
-<h2>소득수준별 현황</h2>
-<p class="desc">원본 화면에서 확인되는 분포의 방향</p>
-<svg viewBox="0 0 500 310" class="chart" role="img" aria-label="소득수준별 분율의 상대적 비교">
-<g fill="#718493" font-size="13" text-anchor="end"><text x="68" y="52">상</text><text x="68" y="99">중상</text><text x="68" y="146">중</text><text x="68" y="193">중하</text><text x="68" y="240">하</text></g>
-<g fill="#78b5e5">
-<rect x="82" y="32" width="245" height="25" rx="3"/><rect x="82" y="79" width="253" height="25" rx="3"/><rect x="82" y="126" width="276" height="25" rx="3"/><rect x="82" y="173" width="309" height="25" rx="3"/><rect x="82" y="220" width="345" height="25" rx="3"/>
-</g>
-<g stroke="#d9e3e9"><line x1="82" y1="270" x2="440" y2="270"/><line x1="82" y1="24" x2="82" y2="270"/></g>
-<g fill="#718493" font-size="11"><text x="82" y="290">0%</text><text x="171" y="290">10%</text><text x="261" y="290">20%</text><text x="351" y="290">30%</text><text x="430" y="290">40%</text></g>
-</svg>
-<p class="small">원본 화면에는 막대의 정확한 수치 라벨이 없어, 값 자체를 추정해 표기하지 않았습니다. 화면상으로는 소득수준이 낮은 구간에서 분율이 높은 경향이 보입니다.</p>
-</section>
-</div>
-
 <section class="panel note">
-<h2>거주지역 구성비 및 지표 값</h2>
-<p class="desc">원본 화면의 거주지역 구성비 그래프에 표시된 값</p>
+<h2>소득수준별 현황</h2>
+<p class="desc">원본 화면은 소득수준(상·중상·중·중하·하)에 따른 표준화율을 막대그래프로 비교합니다.</p>
+<p>캡처 화면에서는 소득수준별 막대의 상대적 차이는 확인되지만 정확한 수치 라벨은 확인되지 않습니다. 따라서 숫자 비교는 생략했습니다.</p>
+</section>
+<section class="panel note">
+<h2>거주지역 구성비</h2>
+<p class="desc">원본 화면에 표시된 거주지역 구성비 및 괄호 안 지표 값</p>
 <div class="kpis">
 <div><div class="label">읍·면</div><div class="value">53.7%</div><div class="small">괄호 안 지표 값: 30.0%</div></div>
 <div><div class="label">동</div><div class="value">46.3%</div><div class="small">괄호 안 지표 값: 25.9%</div></div>
 </div>
-<p class="small">원본 화면의 표기 방식(구성비와 괄호 안 지표 값)을 구분해 그대로 옮겼습니다.</p>
+<p class="small">원본 화면의 표기 방식(구성비와 괄호 안 지표 값)을 구분해 옮겼습니다.</p>
 </section>
-
 <section class="insight">
 <strong>통계 읽기</strong><br>
 제공된 화면에서 확인되는 19세 이상 미치료·미발견 영구치 우식 보유율은 2007년 39.1%에서 2019년 26.5%로 낮아졌습니다. 다만 2019년에도 약 4명 중 1명 수준으로 나타나므로, 정기적인 구강검진과 필요한 치료를 제때 받는 것이 중요합니다.
