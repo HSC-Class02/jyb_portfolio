@@ -1,110 +1,36 @@
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>성인 구강건강 통계 대시보드 | YB Portfolio</title>
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="질병관리청 구강건강 통계 대시보드"><title>구강건강 통계 대시보드 | YB Portfolio</title>
 <style>
-:root{--blue:#287da5;--sky:#e5f5fc;--ink:#203344;--muted:#65798a;--line:#e3edf2;--bg:#f4f9fc;--white:#fff;--purple:#b995cf}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,"Malgun Gothic",sans-serif;line-height:1.65}
-header{background:linear-gradient(125deg,#b9e7fa,#effaff);padding:34px max(22px,calc((100% - 1100px)/2))}
-header a{color:#205f80;text-decoration:none;font-size:14px}
-h1{margin:12px 0 4px;font-size:clamp(27px,5vw,40px)}
-header p{margin:0;color:#496879}
-main{max-width:1100px;margin:24px auto;padding:0 18px 48px}
-.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.card,.panel{background:var(--white);border:1px solid var(--line);border-radius:15px;padding:19px;box-shadow:0 5px 18px #204b6209}
-.label{font-size:13px;color:var(--muted)}
-.value{font-size:32px;font-weight:750;color:var(--blue);margin:5px 0}
-.small{font-size:12px;color:var(--muted)}
-.columns{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;margin-top:14px}
-h2{font-size:19px;margin:0 0 4px}
-.desc{font-size:13px;color:var(--muted);margin:0 0 14px}
-.chart{display:block;width:100%;height:auto}
-.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:9px}
-.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
-.insight{margin-top:14px;background:#eef8fd;border:1px solid #dceef6;border-radius:14px;padding:17px}
-.insight strong{color:#176e9b}
-.note{margin-top:14px}
-ul{padding-left:21px;margin-bottom:0}
-.source{font-size:12px;color:var(--muted);margin-top:18px;line-height:1.8}
-a{color:#176e9b}
-@media(max-width:760px){.kpis{grid-template-columns:1fr}.columns{grid-template-columns:1fr}}
-</style>
-</head>
-<body>
-<header>
-<a href="../">← 포트폴리오로 돌아가기</a>
-<h1>성인 구강건강 통계 대시보드</h1>
-<p>질병관리청 만성질환건강통계의 성인 영구치 우식(충치) 지표를 정리했습니다.</p>
-</header>
+:root{--blue:#287da5;--navy:#18394d;--sky:#e9f6fc;--bg:#f5f9fb;--line:#e1ebf0;--muted:#667b89;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--navy);font-family:Arial,"Malgun Gothic",sans-serif;line-height:1.65}
+header{background:linear-gradient(120deg,#c8ecfa,#effaff);padding:34px max(20px,calc((100% - 1120px)/2))}header a{color:#245e7a;text-decoration:none;font-size:14px}.eyebrow{margin:16px 0 2px;color:var(--blue);font-size:12px;font-weight:700;letter-spacing:.12em}h1{font-size:clamp(28px,5vw,42px);line-height:1.2;margin:4px 0 10px}header p{max-width:760px;margin:0;color:#4e6d7e}
+main{max-width:1120px;margin:24px auto;padding:0 18px 52px}.section-title{margin:28px 0 12px;font-size:21px}.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card,.panel{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 5px 18px #204b6209}.label{font-size:13px;color:var(--muted)}.value{font-size:clamp(27px,4vw,35px);font-weight:800;color:var(--blue);margin:5px 0}.small{font-size:12px;color:var(--muted)}.columns{display:grid;grid-template-columns:1.35fr 1fr;gap:14px}h2{font-size:19px;margin:0 0 5px}.desc{font-size:13px;color:var(--muted);margin:0 0 15px}.chart{display:block;width:100%;height:auto}.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:8px}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;background:#64a9d4}.metric-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.metric{border:1px solid var(--line);border-radius:12px;padding:15px;background:#fbfdfe}.metric h3{margin:0 0 5px;font-size:16px}.metric p{margin:0;color:var(--muted);font-size:13px}.callout{margin-top:14px;background:var(--sky);border:1px solid #d6edf7;border-radius:15px;padding:18px}.callout strong{color:#176e9b}ul{padding-left:21px;margin:8px 0 0}li{margin:5px 0}.source{font-size:12px;color:var(--muted);margin-top:20px;line-height:1.9}a{color:#176e9b}footer{border-top:1px solid var(--line);margin-top:24px;padding-top:15px}@media(max-width:760px){.kpis,.columns,.metric-list{grid-template-columns:1fr}}
+</style></head><body>
+<header><a href="../">← 포트폴리오 메인으로</a><div class="eyebrow">PUBLIC HEALTH DATA · ORAL HEALTH</div><h1>구강건강 통계 대시보드</h1><p>질병관리청 만성질환건강통계의 구강건강 지표를 바탕으로 성인의 충치·잇몸질환·구강기능 관련 통계를 한눈에 살펴봅니다.</p></header>
 <main>
-<section class="kpis" aria-label="핵심 통계">
-<article class="card"><div class="label">2019년 · 19세 이상</div><div class="value">26.5%</div><div class="small">치료를 완료하지 않거나 발견하지 않은 영구치 충치를 1개 이상 보유한 분율</div></article>
-<article class="card"><div class="label">2007년 · 19세 이상</div><div class="value">39.1%</div><div class="small">연도별 추이 그래프에 표시된 시작 연도 값</div></article>
-<article class="card"><div class="label">2007년 → 2019년</div><div class="value">−12.6%p</div><div class="small">19세 이상 분율의 변화폭 (표시값 기준)</div></article>
-</section>
-
-<section class="panel" style="margin-top:14px">
-<h2>미치료·미발견 영구치 우식 보유율 추이</h2>
-<p class="desc">치료를 완료하지 않거나 발견하지 않은 영구치 충치를 현재 1개 이상 보유하고 있는 분율(표준화율, %). 파란 선의 수치는 제공된 화면에 표시된 값입니다.</p>
-<svg id="trend" class="chart" viewBox="0 0 760 360" role="img" aria-label="2007년부터 2019년까지 19세 이상 영구치 우식 보유율 추이"></svg>
-<div class="legend"><span><i class="dot" style="background:#78b5e5"></i>전체 19세 이상</span><span><i class="dot" style="background:#44464b"></i>전체 30세 이상 (화면에 수치 라벨 미표시)</span></div>
-<p class="small">※ 원본 그래프에는 30세 이상 비교선도 있으나, 캡처 화면에 개별 수치가 표시되어 있지 않아 이 대시보드에서는 수치화하지 않았습니다.</p>
-</section>
-
-<section class="panel" style="margin-top:14px">
-<h2>성별·연령별 현황</h2>
-<p class="desc">질병관리청 원본 화면은 남성과 여성의 연령대별 분포를 막대그래프로 제시합니다.</p>
-<p>연령 구분: 19~29세, 30~39세, 40~49세, 50~59세, 60~69세, 70세 이상</p>
-<p class="small">제공된 캡처에는 각 막대의 정확한 수치가 표시되어 있지 않아, 수치를 임의로 추정하거나 막대 길이로 재현하지 않았습니다.</p>
-</section>
-<section class="panel note">
-<h2>소득수준별 현황</h2>
-<p class="desc">원본 화면은 소득수준(상·중상·중·중하·하)에 따른 표준화율을 막대그래프로 비교합니다.</p>
-<p>캡처 화면에서는 소득수준별 막대의 상대적 차이는 확인되지만 정확한 수치 라벨은 확인되지 않습니다. 따라서 숫자 비교는 생략했습니다.</p>
-</section>
-<section class="panel note">
-<h2>거주지역 구성비</h2>
-<p class="desc">원본 화면에 표시된 거주지역 구성비 및 괄호 안 지표 값</p>
-<div class="kpis">
-<div><div class="label">읍·면</div><div class="value">53.7%</div><div class="small">괄호 안 지표 값: 30.0%</div></div>
-<div><div class="label">동</div><div class="value">46.3%</div><div class="small">괄호 안 지표 값: 25.9%</div></div>
-</div>
-<p class="small">원본 화면의 표기 방식(구성비와 괄호 안 지표 값)을 구분해 옮겼습니다.</p>
-</section>
-<section class="insight">
-<strong>통계 읽기</strong><br>
-제공된 화면에서 확인되는 19세 이상 미치료·미발견 영구치 우식 보유율은 2007년 39.1%에서 2019년 26.5%로 낮아졌습니다. 다만 2019년에도 약 4명 중 1명 수준으로 나타나므로, 정기적인 구강검진과 필요한 치료를 제때 받는 것이 중요합니다.
-</section>
-
-<section class="panel note">
-<h2>지표 정의와 해석 시 주의사항</h2>
-<ul>
-<li>지표는 치료를 완료하지 않았거나 발견하지 않은 영구치 충치를 현재 1개 이상 보유하고 있는 사람의 분율입니다.</li>
-<li>연도별 추이는 표준화율로 표시되어 있습니다.</li>
-<li>이 대시보드는 사용자가 제공한 질병관리청 통계 화면을 바탕으로 작성했습니다.</li>
-<li>화면에 숫자로 직접 표시되지 않은 성별·연령별 및 소득수준별 막대 값은 임의로 추정하지 않았습니다.</li>
-</ul>
-</section>
-
-<footer class="source">
-자료 출처: 질병관리청 만성질환건강통계, 구강건강 지표 상세 화면(사용자 제공 캡처).<br>
-<a href="https://chs.kdca.go.kr/cdhs/" target="_blank" rel="noopener">질병관리청 만성질환건강통계 홈페이지</a><br>
-<a href="https://share.google/dGqeifPJfYts9to5A" target="_blank" rel="noopener">사용자가 공유한 지표 상세 페이지</a>
-</footer>
+<h2 class="section-title">핵심 통계 한눈에 보기</h2><section class="kpis" aria-label="핵심 통계">
+<article class="card"><div class="label">영구치우식 유병률 · 2019년</div><div class="value">26.5%</div><div class="small">만 19세 이상 중 현재 치료되지 않은 영구치 충치를 1개 이상 보유한 비율</div></article>
+<article class="card"><div class="label">영구치우식 유병률 · 2007년</div><div class="value">39.1%</div><div class="small">연도별 추이 비교의 시작 값</div></article>
+<article class="card"><div class="label">2007년 대비 변화</div><div class="value">−12.6%p</div><div class="small">2019년까지 영구치우식 유병률 감소 폭</div></article></section>
+<h2 class="section-title">영구치우식 유병률 변화</h2><section class="columns">
+<article class="panel"><h2>연도별 추이</h2><p class="desc">만 19세 이상 · 연령표준화율 · 단위: %</p><svg id="trend" class="chart" viewBox="0 0 760 340" role="img" aria-label="2007년부터 2019년까지 영구치우식 유병률 추이"></svg><div class="legend"><span><i class="dot"></i>영구치우식 유병률</span></div><p class="small">연도별 값은 기존 대시보드에 기록된 원본 화면 수치를 옮겼습니다. 통계 생산연도별 제공 여부는 지표 상세 페이지에서 확인할 수 있습니다.</p></article>
+<article class="panel"><h2>통계 해석</h2><p>확인된 수치에서 영구치우식 유병률은 2007년 39.1%에서 2019년 26.5%로 낮아졌습니다.</p><p>이는 해당 지표의 비율이 감소했다는 뜻이며, 모든 연령·지역에서 같은 수준으로 개선되었다는 의미는 아닙니다.</p><div class="callout"><strong>핵심 시사점</strong><br>성인 구강건강 관리를 위해 정기적인 구강검진과 조기 치료, 올바른 칫솔질 및 치주관리가 중요합니다.</div></article></section>
+<h2 class="section-title">함께 살펴볼 구강건강 지표</h2><section class="panel"><p class="desc">아래 지표는 질병관리청 지표 상세 페이지에서 지역과 기준연도를 선택해 확인할 수 있습니다. 수치가 확인되지 않은 항목은 임의로 입력하지 않았습니다.</p><div class="metric-list">
+<div class="metric"><h3>치주질환 유병률</h3><p>치주조직병 치료 이상의 잇몸질환 치료가 필요한 성인의 분율</p></div>
+<div class="metric"><h3>구강기능제한율</h3><p>치아·틀니·잇몸 등 입안의 문제로 저작 또는 발음에 불편을 느끼는 성인의 분율</p></div>
+<div class="metric"><h3>저작불편호소율</h3><p>치아·틀니·잇몸 등 입안의 문제로 씹는 데 불편함을 느끼는 성인의 분율</p></div>
+<div class="metric"><h3>영구치우식 유병률</h3><p>치료를 완료하지 않거나 발거하지 않은 충치를 현재 1개 이상 보유한 성인의 분율</p></div></div></section>
+<h2 class="section-title">지표 정의와 해석 시 주의사항</h2><section class="panel"><ul>
+<li>영구치우식 유병률은 만 19세 이상 분석대상자 중 현재 치료되지 않은 영구치 우식을 1개 이상 보유한 사람의 비율입니다.</li>
+<li>해당 지표는 2005년 추계인구를 기준으로 연령표준화한 값입니다.</li>
+<li>지표별 통계 생산연도와 지역 범위가 다를 수 있으므로 비교 전에 기준연도와 지역을 확인해야 합니다.</li>
+<li>다른 지표의 수치는 원본에서 직접 조회하도록 안내하며, 확인되지 않은 값을 임의로 추정하지 않았습니다.</li></ul></section>
+<footer class="source"><strong>자료 출처</strong><br>질병관리청, 만성질환건강통계 · 대국민시각화 구강건강 지표 상세<br><a href="https://chs.kdca.go.kr/cdhs/biz/pblcVis/details.do?ctgrSn=59" target="_blank" rel="noopener">구강건강 지표 상세 페이지 열기</a><br><a href="https://chs.kdca.go.kr/cdhs/biz/pblcVis/pop_idx.do?visIdxSn=771" target="_blank" rel="noopener">영구치우식 유병률 지표 정의 및 생산연도</a></footer>
 </main>
 <script>
-const labels=["07","08","09","10","11","12","13","14","15","16~18","19"];
-const values=[39.1,35.7,34.3,34.1,32.9,35.0,33.2,31.4,29.2,29.1,26.5];
-const svg=document.getElementById("trend"),W=760,H=360,L=54,R=22,T=24,B=55,pw=W-L-R,ph=H-T-B,min=20,max=42;
-let out="";
+const labels=["2007","2008","2009","2010","2011","2012","2013","2014","2015","2016~18","2019"],values=[39.1,35.7,34.3,34.1,32.9,35.0,33.2,31.4,29.2,29.1,26.5];
+const svg=document.getElementById("trend"),W=760,H=340,L=55,R=22,T=24,B=58,pw=W-L-R,ph=H-T-B,min=20,max=42;let out="";
 for(let v=20;v<=40;v+=5){const y=T+ph-(v-min)/(max-min)*ph;out+=`<line x1="${L}" y1="${y}" x2="${W-R}" y2="${y}" stroke="#e4edf2"/><text x="${L-10}" y="${y+4}" text-anchor="end" fill="#718493" font-size="12">${v}%</text>`;}
-const pts=values.map((v,i)=>({x:L+i*pw/(values.length-1),y:T+ph-(v-min)/(max-min)*ph}));
-out+=`<polyline points="${pts.map(p=>p.x+","+p.y).join(" ")}" fill="none" stroke="#78b5e5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`;
-pts.forEach((p,i)=>{out+=`<circle cx="${p.x}" cy="${p.y}" r="5" fill="#78b5e5"/><text x="${p.x}" y="${p.y-12}" text-anchor="middle" fill="#34495a" font-size="12" font-weight="700">${values[i].toFixed(1)}</text><text x="${p.x}" y="${H-22}" text-anchor="middle" fill="#718493" font-size="12">${labels[i]}</text>`;});
-svg.innerHTML=out;
-</script>
-</body>
-</html>
+const pts=values.map((v,i)=>({x:L+i*pw/(values.length-1),y:T+ph-(v-min)/(max-min)*ph}));out+=`<polyline points="${pts.map(p=>p.x+","+p.y).join(" ")}" fill="none" stroke="#64a9d4" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+pts.forEach((p,i)=>{out+=`<circle cx="${p.x}" cy="${p.y}" r="5" fill="#287da5"/><text x="${p.x}" y="${p.y-12}" text-anchor="middle" fill="#34495a" font-size="12" font-weight="700">${values[i].toFixed(1)}</text><text x="${p.x}" y="${H-20}" text-anchor="middle" fill="#718493" font-size="11">${labels[i]}</text>`;});svg.innerHTML=out;
+</script></body></html>
