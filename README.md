@@ -1,13 +1,6 @@
 # YB Portfolio
 
-한림성심대학교 치위생과 학습 및 프로젝트 포트폴리오입니다.
 
-## Portfolio
-
-- **About** — 학업 배경과 자기소개
-- **Data Visualization** — 질병관리청 만성질환건강통계 시각화 지표 탐색
-- **Qualifications & Certifications** — AI 윤리 관련 교육 이수
-- **Activities** — 수업 프로젝트와 실무 경험
 
 ## Featured project
 
